@@ -1,0 +1,17 @@
+# 本地检查 / 截图产物，不随站点发布
+.audit/
+.audit-*.png
+
+# 编辑器与操作系统
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+*.swp
+
+# 本地工具缓存与日志
+__pycache__/
+*.pyc
+node_modules/
+*.log

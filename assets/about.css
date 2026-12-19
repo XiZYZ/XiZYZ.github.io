@@ -1,0 +1,49 @@
+/* Keep the header aligned with scrolling pages while the island spans the viewport. */
+html { scrollbar-gutter: auto; }
+body[data-page="about"] {
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+}
+.masthead { flex: none; overflow: hidden; scrollbar-gutter: stable; }
+#main {
+  position: relative;
+  min-height: 0;
+  padding: 0;
+  background: #070e26;
+}
+#main iframe, .loading {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+.loading {
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: radial-gradient(ellipse at 50% 60%, #1b2d3d, #070e26);
+  color: #eaf2ff;
+  font-size: 1rem;
+  letter-spacing: .12em;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .loading span { animation: dots 1.2s steps(3, jump-none) infinite; }
+}
+@keyframes dots {
+  from { clip-path: inset(0 66.67% 0 0); }
+  to { clip-path: inset(0); }
+}
+.island-credit {
+  position: absolute;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(4px, env(safe-area-inset-bottom));
+  color: #d5dfef;
+  font-size: .75rem;
+  line-height: 1.15;
+  text-shadow: 0 1px 3px #070e26;
+  pointer-events: none;
+}
+.loading ~ .island-credit { display: none; }
