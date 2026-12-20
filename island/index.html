@@ -17,8 +17,8 @@
   https://github.com/dora2114/ai-girls-3d/blob/main/NOTICE.md
 -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath fill='%231655bd' d='M1 11 27 2 17 26l-5-10z'/%3E%3Cpath fill='white' d='M8 22 12 14 24 5z'/%3E%3C/svg%3E">
-<link rel="modulepreload" fetchpriority="high" href="./app.js?v=5c332bf7c23a">
-<link id="scene-config" rel="preload" as="fetch" crossorigin href="./scene.json?v=8b1c41b89b69">
+<link rel="modulepreload" fetchpriority="high" href="./app.js?v=f979248e8afa">
+<link id="scene-config" rel="preload" as="fetch" crossorigin href="./scene.json?v=fdae32f435eb">
 <link rel="preload" as="image" crossorigin fetchpriority="high" href="./assets/guapi.webp">
 <link rel="preload" as="fetch" crossorigin href="./assets/island-lod.bin">
 <link id="print-previews" rel="preload" as="fetch" crossorigin fetchpriority="low" href="./assets/overview.json?v=702b6352161c">
@@ -105,7 +105,6 @@ body {isolation:isolate;-webkit-font-smoothing:antialiased;user-select:none}
 #story[data-room="blackboard"] {--note-max:500px;max-width:min(var(--note-max),calc(100% - 94px))}
 #story[data-room="table-tennis"] {--note-max:508px;max-width:min(var(--note-max),calc(100% - 94px))}
 #story[data-room="cinema"] {--note-max:500px;max-width:min(var(--note-max),calc(100% - 94px))}
-#story[data-room="cinema"] .note-zh {max-width:28.2em}
 @keyframes arrive {from{opacity:0;transform:translateY(5px)} to{opacity:1;transform:translateY(0)}}
  .travel #story {display:none}
 .story-art {flex:none;color:#f3d3a0}
@@ -115,8 +114,7 @@ body {isolation:isolate;-webkit-font-smoothing:antialiased;user-select:none}
 #story:has(.note-en) {align-items:flex-start}
 #story:has(.note-en) .story-art {margin-top:3px}
 #story:has(.note-en) #story-text {display:grid;grid-template-columns:minmax(0,1fr);gap:9px;text-wrap:pretty}
-#story:has(.note-en) #story-text .note-zh {white-space:normal;text-wrap:pretty}
-#story:has(.note-en) #story-text .note-en {white-space:pre-line;text-wrap:pretty}
+#story-text :is(.note-zh,.note-en) {white-space:pre-line;text-wrap:pretty}
  #story-text .note-en {display:block}
 #story:has(.note-en) .note-en {
   padding-top:9px;border-top:1px solid #f3d3a024;
@@ -304,13 +302,13 @@ THE SOFTWARE.
       }, true);
     }
   </script>
-  <script type="module" src="./app.js?v=5c332bf7c23a"></script>
+  <script type="module" src="./app.js?v=f979248e8afa"></script>
 
 </body>
 </html>
 <!--
   Island · 素材署名 / Credits
-  个人主页，非商业展示。请在复制或更新 Island 时保留本注释、原有许可及模型中的 AIGC 标记。
+  朱砚舟个人主页，非商业展示。请在复制或更新 Island 时保留本注释、原有许可及模型中的 AIGC 标记。
 
   角色模型
   大小鲸鱼娘共用 DeepSeek-chan 模型。原作「溟月」为上善无形，女仆版设计为 ZipZipPipe，
