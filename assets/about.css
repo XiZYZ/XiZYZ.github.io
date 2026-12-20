@@ -22,19 +22,57 @@ body[data-page="about"] {
 .loading {
   z-index: 1;
   display: flex;
-  justify-content: center;
+  flex-direction: column;
+  justify-content: flex-end;
   align-items: center;
-  background: radial-gradient(ellipse at 50% 60%, #1b2d3d, #070e26);
+  gap: 8px;
+  padding: 24px 24px clamp(38px, 7.5vh, 74px);
+  text-align: center;
+  background-color: #070e26;
   color: #eaf2ff;
+  transition: opacity .35s ease;
+}
+.loading-title {
   font-size: 1rem;
-  letter-spacing: .12em;
+  letter-spacing: .16em;
+  text-shadow: 0 1px 12px rgba(7, 14, 38, .92);
 }
+.loading-en {
+  font-size: .78rem;
+  letter-spacing: .08em;
+  color: #d5dfef;
+  opacity: .86;
+  text-shadow: 0 1px 8px rgba(7, 14, 38, .92);
+}
+.loading-bar {
+  position: relative;
+  width: 132px;
+  height: 2px;
+  margin-top: 8px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: rgba(234, 242, 255, .22);
+}
+.loading-bar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  transform: translateX(62%);
+  background: linear-gradient(90deg, transparent, #f2d6ac 45%, transparent);
+}
+.loading.is-done { opacity: 0; pointer-events: none; }
+.loading.is-error { justify-content: center; padding-bottom: 24px; }
 @media (prefers-reduced-motion: no-preference) {
-  .loading span { animation: dots 1.2s steps(3, jump-none) infinite; }
+  .loading-bar::after { animation: loading-slide 1.5s ease-in-out infinite; }
 }
-@keyframes dots {
-  from { clip-path: inset(0 66.67% 0 0); }
-  to { clip-path: inset(0); }
+@media (prefers-reduced-motion: reduce) {
+  .loading { transition: none; }
+  .loading-bar { display: none; }
+}
+@keyframes loading-slide {
+  from { transform: translateX(-110%); }
+  to { transform: translateX(330%); }
 }
 .island-credit {
   position: absolute;

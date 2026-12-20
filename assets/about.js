@@ -1,14 +1,21 @@
 const frame = document.querySelector('#main iframe');
 const loading = document.querySelector('.loading');
+let revealed = false;
 
 function revealIsland() {
   frame.removeAttribute('inert');
-  loading.remove();
+  if (revealed) return;
+  revealed = true;
+  loading.classList.add('is-done');
+  const done = () => loading.remove();
+  loading.addEventListener('transitionend', done, { once: true });
+  setTimeout(done, 450);
 }
 
 function loadFailed() {
   loading.lang = document.documentElement.lang;
-  loading.textContent = 'Unable to load. Please reload the page.';
+  loading.classList.add('is-error');
+  loading.textContent = '加载失败，请刷新页面重试。 Unable to load. Please reload the page.';
 }
 
 function onSceneLoad() {
@@ -16,29 +23,14 @@ function onSceneLoad() {
   // Browsers can isolate local file URLs. Let the export handle loading there.
   if (!doc) return revealIsland();
   const canvas = doc.querySelector('#scene');
-  if (!canvas || !window.DecompressionStream) return loadFailed();
+  if (!canvas) return loadFailed();
   canvas.addEventListener('webglcontextcreationerror', loadFailed, { once: true });
 
-  function showScene() {
-    const labels = {
-      home: '返回 Return to courtyard',
-      spin: '自动旋转 Auto-rotate',
-      reset: '复位 Reset view'
-    };
-    for (const [id, label] of Object.entries(labels)) {
-      const control = doc.getElementById(id);
-      if (!control) continue;
-      control.setAttribute('aria-label', label);
-      control.title = label;
-    }
-    revealIsland();
-  }
-
-  if (canvas.classList.contains('ready')) return showScene();
+  if (canvas.classList.contains('ready')) return revealIsland();
   const observer = new MutationObserver(() => {
     if (!canvas.classList.contains('ready')) return;
     observer.disconnect();
-    showScene();
+    revealIsland();
   });
   observer.observe(canvas, { attributes: true, attributeFilter: ['class'] });
 }

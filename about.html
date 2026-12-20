@@ -4,25 +4,29 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>About Me | 朱砚舟 · Yan Zhou ZHU</title>
-  <meta name="description" content="月夜庭院里的五间房，关于电影、音乐、数学、乒乓球和鲸鱼娘。">
+  <meta name="description" content="About Me">
   <link rel="stylesheet" href="assets/style.css?v=10">
-  <link rel="stylesheet" href="assets/about.css?v=5">
+  <link rel="stylesheet" href="assets/about.css?v=7">
   <script src="assets/site.js?v=5"></script>
-  <script defer src="assets/about.js?v=4"></script>
+  <script defer src="assets/about.js?v=6"></script>
 </head>
 <body data-page="about">
   <header class="masthead"></header>
   <main id="main" aria-label="About Me">
-    <div class="loading" role="status" lang="en">Loading<span aria-hidden="true">...</span></div>
+    <div class="loading" role="status" aria-live="polite">
+      <span class="loading-title">加载中…</span>
+      <span class="loading-en" lang="en">Loading...</span>
+      <span class="loading-bar" aria-hidden="true"></span>
+    </div>
     <!-- 个人主页，仅作非商业展示。 -->
-    <iframe src="island/index.html?v=2e2fb501" title="About me" inert allowfullscreen></iframe>
+    <iframe src="island/index.html" title="Island" inert allowfullscreen></iframe>
     <span class="island-credit" lang="en">powered by Deepseek and GPT</span>
   </main>
 </body>
 </html>
 <!--
   素材署名 / Credits
-  人主页，非商业展示。请在复制或更新浮岛时保留本注释、原有许可及模型中的 AIGC 标记。
+  个人主页，非商业展示。请在复制或更新 Island 时保留本注释、原有许可及模型中的 AIGC 标记。
 
   角色模型
   大小鲸鱼娘共用 DeepSeek-chan 模型。原作「溟月」为上善无形，女仆版设计为 ZipZipPipe，
@@ -54,11 +58,11 @@
   李志《勾三搭四》的相关图像，以及演出剪报和 NUMBER GIRL 印花。
   乒乓球室使用马龙、樊振东、张继科主题海报、《乒乓》双人插画，
   以及红双喜（DHS）DJ40+ 和 Butterfly R40+ 的球面与包装图片。
-  其他画面包括书房相片、鲸鱼娘房间的角色插画拼贴、月夜鲸尾与夜航图，以及瓜皮的毛色贴图。
+  其他画面包括书房相片、鲸鱼娘房间的角色插画拼贴、鲸尾和夜航插画，以及瓜皮的毛色贴图。
   上述作品名、人物及品牌用于说明图像内容，图片著作权归各自作者或权利人所有。
 
   三维渲染与构建
-  Three.js 及其插件 © 2010–2024 Three.js authors，MIT 许可。完整许可文本保留在浮岛文件头部。
+  Three.js 及其插件 © 2010–2024 Three.js authors，MIT 许可。完整许可文本保留在 island/index.html 文件头部。
   https://github.com/mrdoob/three.js
   构建时使用 meshoptimizer © 2016–2025 Arseny Kapoulkine，MIT 许可。
   https://github.com/zeux/meshoptimizer

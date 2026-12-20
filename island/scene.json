@@ -1,0 +1,673 @@
+{
+  "version": 2,
+  "title": "Island",
+  "exposure": 1.14,
+  "bloom": {
+    "strength": 0.42,
+    "radius": 0.64,
+    "threshold": 0.92
+  },
+  "outline": {
+    "thickness": 0.009,
+    "tint": "#172544"
+  },
+  "plinth": {
+    "size": 30,
+    "height": 9.5,
+    "seed": 814
+  },
+  "camera": {
+    "position": [
+      23,
+      27,
+      42
+    ],
+    "target": [
+      0,
+      -1.65,
+      0
+    ],
+    "fov": 30,
+    "minDistance": 2,
+    "maxDistance": 130,
+    "fitMargin": 1.02,
+    "overview": {
+      "position": [
+        19.46,
+        35.03,
+        40.55
+      ],
+      "target": [
+        -0.28,
+        -2.166,
+        0.174
+      ],
+      "height": 33.6,
+      "width": 40.4,
+      "phoneWidth": 37.45
+    }
+  },
+  "moonDirection": [
+    -0.36,
+    0.56,
+    -0.75
+  ],
+  "background": {
+    "top": "nightZenith",
+    "mid": "nightSky",
+    "bottom": "nightHorizon",
+    "glow": "nightHaze",
+    "moonPos": [
+      0.591,
+      0.295
+    ],
+    "stars": 0.75
+  },
+  "motes": {
+    "count": 45,
+    "area": 18,
+    "y": [
+      0.35,
+      6.2
+    ]
+  },
+  "ground": {
+    "zones": [
+      {
+        "mat": "gravelPale",
+        "x": 0,
+        "z": 0,
+        "w": 24.6,
+        "d": 24.6
+      },
+      {
+        "mat": "floorOak",
+        "x": -7.775,
+        "z": -7.85,
+        "w": 8.65,
+        "d": 8.5
+      },
+      {
+        "mat": "tatami",
+        "x": 1.475,
+        "z": -7.85,
+        "w": 9.25,
+        "d": 8.5
+      },
+      {
+        "mat": "tatami",
+        "x": -8,
+        "z": 0,
+        "w": 8.2,
+        "d": 7.2
+      },
+      {
+        "mat": "floorWalnut",
+        "x": 7.75,
+        "z": 0,
+        "w": 8.7,
+        "d": 7.2
+      },
+      {
+        "mat": "ttFloor",
+        "x": -6.95,
+        "z": 7.85,
+        "w": 10.3,
+        "d": 8.5
+      },
+      {
+        "mat": "moss",
+        "x": -0.25,
+        "z": 0,
+        "w": 5,
+        "d": 4.9
+      },
+      {
+        "mat": "moss",
+        "x": 5.15,
+        "z": 7.85,
+        "w": 13.9,
+        "d": 8.5
+      },
+      {
+        "mat": "moss",
+        "x": 9.3,
+        "z": -8,
+        "w": 6.2,
+        "d": 8.8
+      }
+    ],
+    "stripes": []
+  },
+  "elements": [
+    {
+      "id": "house",
+      "module": "house",
+      "label": "Island",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "seed": 1001,
+      "options": {
+        "style": "combo"
+      }
+    },
+    {
+      "id": "garden",
+      "module": "garden",
+      "label": "花园",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "seed": 1002
+    },
+    {
+      "id": "cinema",
+      "module": "cinema",
+      "label": "放映室",
+      "position": [
+        -6.63,
+        0,
+        -7.38
+      ],
+      "seed": 1101,
+      "info": "每当理想和现实的交叉在大脑中占去主体的时候，总能发现，不止我遇到过。在电影、在小说、在音乐，他们记录过。",
+      "infoEn": "Whenever the intersection of ideals and reality occupies most of my mind,\nI always find that I am not the only one who has encountered it.\nIn film, in novels, in music—they have recorded it.",
+      "details": {
+        "octopus": {
+          "object": "cinema:octopus",
+          "info": "",
+          "lift": 0.211,
+          "offset": [
+            1.122,
+            1.033,
+            0.242
+          ],
+          "width": 0.79
+        },
+        "tickets": {
+          "object": "cinema:ticket-wall",
+          "info": "",
+          "lift": 0,
+          "offset": [
+            0.08,
+            0.14,
+            -2.31
+          ],
+          "width": 0.91
+        },
+        "sonny-boy": {
+          "object": "cinema:sonny-boy",
+          "info": "",
+          "lift": 0.968,
+          "offset": [
+            -4.79,
+            1.24,
+            0.88
+          ],
+          "width": 2.56
+        },
+        "sonny-01": {
+          "object": "cinema:sonny-01",
+          "parent": "sonny-boy",
+          "info": "",
+          "lift": 0,
+          "offset": [
+            -1.09,
+            0.055,
+            0
+          ],
+          "width": 0.994
+        },
+        "sonny-02": {
+          "object": "cinema:sonny-02",
+          "parent": "sonny-boy",
+          "info": "",
+          "lift": 0,
+          "offset": [
+            -1.09,
+            0.055,
+            0
+          ],
+          "width": 0.994
+        },
+        "sonny-08": {
+          "object": "cinema:sonny-08",
+          "parent": "sonny-boy",
+          "info": "",
+          "lift": 0,
+          "offset": [
+            -1.09,
+            0.055,
+            0
+          ],
+          "width": 0.994
+        },
+        "sonny-11": {
+          "object": "cinema:sonny-11",
+          "parent": "sonny-boy",
+          "info": "",
+          "lift": 0,
+          "offset": [
+            -1.09,
+            0.055,
+            0
+          ],
+          "width": 0.994
+        },
+        "sonny-books": {
+          "object": "cinema:print-bin",
+          "parent": "sonny-boy",
+          "info": "",
+          "lift": 0.36,
+          "offset": [
+            -1.95,
+            0.753,
+            0.431
+          ],
+          "width": 1.91
+        }
+      },
+      "view": {
+        "target": [
+          -1.6,
+          1.19,
+          -1.09
+        ],
+        "offset": [
+          3.96,
+          4.95,
+          10.34
+        ],
+        "bounds": [
+          -12,
+          -3.45,
+          -12,
+          -3.7
+        ],
+        "width": 10.38,
+        "depth": 4.7
+      },
+      "options": {
+        "wear": "hoodie-shorts-canvas",
+        "projectionWidth": 3.96,
+        "rearPosters": [
+          "assets/posters/paprika-jp.webp",
+          "assets/posters/paprika-parade.webp"
+        ],
+        "posters": [
+          {
+            "file": "assets/posters/rhinoceros-in-love-poster.webp",
+            "title": "恋爱的犀牛",
+            "subtitle": "RHINOCEROS IN LOVE · 1999 · 孟京辉 / 廖一梅"
+          },
+          {
+            "file": "assets/posters/honeyclover-poster.webp",
+            "title": "蜂蜜与四叶草",
+            "subtitle": "HONEY AND CLOVER · 2005 · J.C.STAFF"
+          },
+          {
+            "file": "assets/posters/sonnyboy-poster.webp",
+            "title": "漂流少年",
+            "subtitle": "SONNY BOY · 2021 · 夏目真悟"
+          },
+          {
+            "file": "assets/posters/yiyi-poster.webp",
+            "title": "一一",
+            "subtitle": "YI YI · 2000 · 杨德昌"
+          },
+          {
+            "file": "assets/posters/gulingstreet-poster.webp",
+            "title": "牯岭街少年杀人事件",
+            "subtitle": "A BRIGHTER SUMMER DAY · 1991 · 杨德昌"
+          }
+        ]
+      }
+    },
+    {
+      "id": "blackboard",
+      "module": "blackboard",
+      "label": "数学书房",
+      "position": [
+        1.19,
+        0,
+        -6.97
+      ],
+      "seed": 1301,
+      "info": "和现实世界恰恰不同的是，数学简化的是前提，困难在推理。谢谢张老师与李老师。",
+      "infoEn": "In stark contrast to the real world, mathematics simplifies\nthe premises; the difficulty lies in the reasoning.\nThank you, Prof. Zhang and Prof. Li.",
+      "details": {
+        "desk-photos": {
+          "object": "study:photos",
+          "info": "",
+          "lift": 0.227,
+          "offset": [
+            -0.046,
+            0.39,
+            1.38
+          ],
+          "width": 1.25
+        },
+        "portrait": {
+          "object": "study:frame-portrait",
+          "parent": "desk-photos",
+          "info": "",
+          "lift": -0.019,
+          "offset": [
+            0.154,
+            0.171,
+            1.052
+          ],
+          "width": 0.42
+        },
+        "birthday": {
+          "object": "study:frame-birthday",
+          "parent": "desk-photos",
+          "info": "",
+          "lift": -0.018,
+          "offset": [
+            -0.083,
+            0.165,
+            1.012
+          ],
+          "width": 0.735
+        }
+      },
+      "view": {
+        "target": [
+          0.38,
+          1.12,
+          -0.98
+        ],
+        "offset": [
+          3.82,
+          5.12,
+          10.48
+        ],
+        "bounds": [
+          -3.15,
+          6,
+          -12,
+          -3.7
+        ],
+        "width": 9.96,
+        "depth": 4.03
+      },
+      "options": {
+        "wear": "jacket-jeans-skate",
+        "posters": []
+      }
+    },
+    {
+      "id": "whale",
+      "module": "whale",
+      "label": "鲸鱼娘",
+      "position": [
+        -8.025,
+        0,
+        0.35
+      ],
+      "seed": 1401,
+      "info": "Ai来到这个世界，就和瓜皮一样，在房间里自由点缀。",
+      "infoEn": "When AI came into this world, it was just like my cat: freely adding its own touches to the rooms.",
+      "details": {
+        "gpt": {
+          "object": "guest:gpt",
+          "info": "",
+          "lift": 0.44,
+          "offset": [
+            1.26,
+            0.67,
+            1.88
+          ],
+          "width": 0.86
+        },
+        "claude": {
+          "object": "guest:claude",
+          "info": "",
+          "lift": 0.41,
+          "offset": [
+            -0.73,
+            0.56,
+            1.88
+          ],
+          "width": 0.82
+        },
+        "guapi": {
+          "object": "cat:american-shorthair",
+          "info": "",
+          "lift": 0.328,
+          "shift": -0.069,
+          "offset": [
+            -1.293,
+            0.31,
+            -0.982
+          ],
+          "width": 0.69
+        },
+        "harbour": {
+          "object": "tide:harbour",
+          "info": "",
+          "lift": 0.264,
+          "offset": [
+            -0.35,
+            0.79,
+            2.94
+          ],
+          "width": 2.58
+        },
+        "voyage": {
+          "object": "tide:voyage",
+          "info": "",
+          "lift": 0,
+          "offset": [
+            0,
+            0,
+            3.3
+          ],
+          "width": 3.1
+        },
+        "nook": {
+          "object": "tide:nook",
+          "info": "",
+          "lift": 0.705,
+          "offset": [
+            4.48,
+            1.86,
+            0.68
+          ],
+          "width": 3.06
+        },
+        "photos": {
+          "object": "tide:photos",
+          "info": "",
+          "lift": 0,
+          "offset": [
+            0.08,
+            1.01,
+            -3.66
+          ],
+          "width": 3.13
+        }
+      },
+      "view": {
+        "target": [
+          -0.19,
+          0.7,
+          -0.12
+        ],
+        "offset": [
+          -0.39,
+          3.05,
+          6.73
+        ],
+        "bounds": [
+          -12,
+          -4.05,
+          -3.45,
+          3.45
+        ],
+        "width": 4.54,
+        "depth": 2.09
+      },
+      "options": {
+        "wear": "jacket-shorts-canvas"
+      }
+    },
+    {
+      "id": "music",
+      "module": "music",
+      "label": "音乐室",
+      "position": [
+        7.985,
+        0,
+        0
+      ],
+      "seed": 1501,
+      "info": "好人，烂人，坏人，都能在他们的内容中听到强烈的情感。",
+      "infoEn": "Good people, rotten people, villains: you can hear such intense emotion in their work.",
+      "view": {
+        "target": [
+          0.17,
+          1.235,
+          0.285
+        ],
+        "offset": [
+          -7.85,
+          4.5,
+          3.06
+        ],
+        "bounds": [
+          3.55,
+          12,
+          -3.45,
+          3.45
+        ],
+        "width": 7.42,
+        "depth": 3.08
+      },
+      "options": {
+        "wear": "tee-jeans-canvas",
+        "concertPoster": {
+          "file": "assets/posters/music-li-zhi-gousandasi.jpg",
+          "title": "李志《勾三搭四》",
+          "pixels": [
+            529,
+            699
+          ]
+        },
+        "pressClipping": {
+          "file": "assets/posters/music-live-clipping.jpg",
+          "title": "演出现场剪报",
+          "pixels": [
+            800,
+            800
+          ]
+        },
+        "posters": [
+          {
+            "file": "assets/posters/music-hangzhou-live.webp",
+            "title": "噢！脏手指：杭州的现场"
+          },
+          {
+            "file": "assets/posters/music-blind-mountain.webp",
+            "title": "盲山"
+          },
+          {
+            "file": "assets/posters/music-dominico-blackout.webp",
+            "title": "多米力高断断断电星"
+          },
+          {
+            "file": "assets/posters/music-toe-now-i-see-the-light.webp",
+            "title": "NOW I SEE THE LIGHT"
+          },
+          {
+            "file": "assets/posters/music-tmge-chicken-zombies.webp",
+            "title": "Chicken Zombies"
+          }
+        ]
+      },
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ]
+    },
+    {
+      "id": "table-tennis",
+      "module": "table-tennis",
+      "label": "乒乓球室",
+      "position": [
+        -6.6,
+        0,
+        7.85
+      ],
+      "seed": 1201,
+      "info": "反手无力，正手不精，反应迟钝，脚步松散，没一个动作像样。",
+      "infoEn": "Weak backhand, imprecise forehand, slow reactions,\nsloppy footwork: not a single move looks right.",
+      "view": {
+        "target": [
+          -0.945,
+          0.985,
+          -0.08
+        ],
+        "offset": [
+          2.38,
+          3.03,
+          8.25
+        ],
+        "bounds": [
+          -12,
+          -1.96,
+          3.75,
+          11.98
+        ],
+        "width": 7.05,
+        "depth": 3.89
+      },
+      "options": {
+        "wear": "jersey-shorts-tt",
+        "courtScale": 1.32
+      }
+    },
+    {
+      "id": "door",
+      "module": "door",
+      "label": "门",
+      "position": [
+        6.65,
+        0,
+        8.15
+      ],
+      "rotation": [
+        0,
+        -0.5,
+        0
+      ],
+      "seed": 1601
+    },
+    {
+      "id": "drift",
+      "module": "drift",
+      "label": "漂流物",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "seed": 1701,
+      "footprint": "airborne"
+    }
+  ],
+  "tour": [
+    "cinema",
+    "music",
+    "blackboard",
+    "table-tennis",
+    "whale"
+  ]
+}
