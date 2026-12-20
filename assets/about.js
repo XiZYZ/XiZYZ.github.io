@@ -13,26 +13,35 @@ function revealIsland() {
 }
 
 function loadFailed() {
+  if (revealed || loading.classList.contains('is-error')) return;
   loading.lang = document.documentElement.lang;
   loading.classList.add('is-error');
-  loading.textContent = '加载失败，请刷新页面重试。 Unable to load. Please reload the page.';
+  loading.textContent = '加载失败 / Unable to load';
+  const retry = document.createElement('button');
+  retry.type = 'button';
+  retry.textContent = '重试 / Retry';
+  retry.onclick = () => location.reload();
+  loading.append(retry);
 }
 
 function onSceneLoad() {
   const doc = frame.contentDocument;
-  // Browsers can isolate local file URLs. Let the export handle loading there.
+  // 本地文件可能无法读取 iframe，由内页显示加载状态。
   if (!doc) return revealIsland();
   const canvas = doc.querySelector('#scene');
   if (!canvas) return loadFailed();
   canvas.addEventListener('webglcontextcreationerror', loadFailed, { once: true });
 
-  if (canvas.classList.contains('ready')) return revealIsland();
-  const observer = new MutationObserver(() => {
-    if (!canvas.classList.contains('ready')) return;
+  // 模块可能早于 iframe 的 load 事件失败，监听后立即检查一次。
+  const observer = new MutationObserver(checkScene);
+  function checkScene() {
+    if (canvas.classList.contains('ready')) revealIsland();
+    else if (canvas.classList.contains('failed')) loadFailed();
+    else return;
     observer.disconnect();
-    revealIsland();
-  });
+  }
   observer.observe(canvas, { attributes: true, attributeFilter: ['class'] });
+  checkScene();
 }
 
 if (frame.contentDocument?.querySelector('#scene')) onSceneLoad();

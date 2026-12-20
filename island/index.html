@@ -17,6 +17,14 @@
   https://github.com/dora2114/ai-girls-3d/blob/main/NOTICE.md
 -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath fill='%231655bd' d='M1 11 27 2 17 26l-5-10z'/%3E%3Cpath fill='white' d='M8 22 12 14 24 5z'/%3E%3C/svg%3E">
+<link rel="modulepreload" fetchpriority="high" href="./app.js?v=5c332bf7c23a">
+<link id="scene-config" rel="preload" as="fetch" crossorigin href="./scene.json?v=8b1c41b89b69">
+<link rel="preload" as="image" crossorigin fetchpriority="high" href="./assets/guapi.webp">
+<link rel="preload" as="fetch" crossorigin href="./assets/island-lod.bin">
+<link id="print-previews" rel="preload" as="fetch" crossorigin fetchpriority="low" href="./assets/overview.json?v=702b6352161c">
+<link rel="preload" as="fetch" crossorigin href="./assets/vrm/chatgpt-chibi-web.glb">
+<link rel="preload" as="fetch" crossorigin href="./assets/vrm/claude-chibi-web.glb">
+<link rel="preload" as="fetch" crossorigin href="./assets/vrm/DeepSeek-chan-medium.glb">
 <style>:root {
   --paper:#fffef9;
   --blue:#124290;
@@ -117,6 +125,9 @@ body {isolation:isolate;-webkit-font-smoothing:antialiased;user-select:none}
 }
 .loader {background:radial-gradient(ellipse at 50% 60%,#1b2d3d,#070e26);z-index:9;
   display:flex;justify-content:center;align-items:center;color:#eaf2ff;font-size:16px;letter-spacing:.12em}
+#scene.failed ~ .loader {flex-direction:column;gap:16px;letter-spacing:.03em}
+.loader button {padding:10px 18px;border:1px solid #eef4f85c;border-radius:22px;
+  background:#142438;color:#edf1f3;font:inherit;cursor:pointer}
 @media (prefers-reduced-motion:no-preference) {
   .loader span {animation:loading-dots 1.2s steps(3,jump-none) infinite}
 }
@@ -184,7 +195,6 @@ body {isolation:isolate;-webkit-font-smoothing:antialiased;user-select:none}
   position:absolute;left:3px;bottom:3px;width:44px;height:44px;
   display:flex;align-items:center;justify-content:center;
   padding:0;border:0;border-radius:10px;background:transparent;color:#e1e9f3;
-  font:500 13px/1.2 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
   pointer-events:auto;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;
 }
 #story-toggle::after {
@@ -204,7 +214,7 @@ body {isolation:isolate;-webkit-font-smoothing:antialiased;user-select:none}
 #story:has(#story-toggle[aria-expanded="false"]) #story-text {display:none}
 #story:has(#story-toggle[aria-expanded="false"]) .story-art {position:absolute;left:12px;margin:0}
 #story-toggle[aria-expanded="false"] {
-  position:static;width:auto;padding:0 16px 0 41px;gap:9px;border-radius:24px;
+  position:static;width:auto;padding:0 16px 0 41px;border-radius:24px;
 }
 #story-toggle[aria-expanded="false"]::after {width:7px;height:7px;transform:translateY(2px) rotate(225deg)}
 .detail:has(#story-toggle[aria-expanded="false"])::after {display:none}
@@ -267,12 +277,34 @@ THE SOFTWARE.
   <aside id="story" hidden>
     <span class="story-art" aria-hidden="true"></span>
     <p id="story-text" aria-live="polite" aria-atomic="true"></p>
-    <button type="button" id="story-toggle" aria-controls="story-text" aria-expanded="true" aria-label="收起介绍 Collapse description"></button>
+    <button type="button" id="story-toggle" aria-controls="story-text" aria-expanded="true" aria-label="收起配文 Collapse text"></button>
   </aside>
   <div class="loader" id="loader" role="status" lang="en">Loading<span aria-hidden="true">...</span></div>
   <span class="island-credit" lang="en">powered by Deepseek and GPT</span>
 
-  <script type="module" src="./app.js"></script>
+  <script>
+    // 入口模块加载失败时，重试按钮仍需可用。
+    {
+      const canvas = document.getElementById('scene');
+      const fail = () => {
+        const loader = document.getElementById('loader');
+        if (!loader || canvas.classList.contains('failed')) return;
+        canvas.classList.add('failed');
+        loader.lang = 'zh-CN';
+        loader.textContent = '加载失败 / Unable to load';
+        const retry = document.createElement('button');
+        retry.type = 'button';
+        retry.textContent = '重试 / Retry';
+        retry.onclick = () => location.reload();
+        loader.append(retry);
+      };
+      canvas.addEventListener('islanderror', fail);
+      window.addEventListener('error', event => {
+        if (event.target instanceof HTMLScriptElement && event.target.type === 'module') fail();
+      }, true);
+    }
+  </script>
+  <script type="module" src="./app.js?v=5c332bf7c23a"></script>
 
 </body>
 </html>
