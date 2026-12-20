@@ -176,7 +176,7 @@
       ],
       "seed": 1101,
       "info": "每当理想和现实的交叉在大脑中占去主体的时候，总能发现，不止我遇到过。在电影、在小说、在音乐，他们记录过。",
-      "infoEn": "Whenever the intersection of ideals and reality occupies most of my mind,\nI always find that I am not the only one who has encountered it.\nIn film, in novels, in music—they have recorded it.",
+      "infoEn": "Whenever the intersection of ideals and reality occupies most of my mind, I always find that I am not the only one who has encountered it. In film, in novels, in music — they have recorded it.",
       "details": {
         "octopus": {
           "object": "cinema:octopus",
@@ -339,7 +339,7 @@
       ],
       "seed": 1301,
       "info": "和现实世界恰恰不同的是，数学简化的是前提，困难在推理。谢谢张老师与李老师。",
-      "infoEn": "In stark contrast to the real world, mathematics simplifies\nthe premises; the difficulty lies in the reasoning.\nThank you, Prof. Zhang and Prof. Li.",
+      "infoEn": "In stark contrast to the real world, mathematics simplifies the premises; the difficulty lies in the reasoning.\nThank you, Prof. Zhang and Prof. Li.",
       "details": {
         "desk-photos": {
           "object": "study:photos",
@@ -608,7 +608,7 @@
       ],
       "seed": 1201,
       "info": "反手无力，正手不精，反应迟钝，脚步松散，没一个动作像样。",
-      "infoEn": "Weak backhand, imprecise forehand, slow reactions,\nsloppy footwork: not a single move looks right.",
+      "infoEn": "Weak backhand, imprecise forehand, slow reactions, sloppy footwork: not a single move looks right.",
       "view": {
         "target": [
           -0.945,
