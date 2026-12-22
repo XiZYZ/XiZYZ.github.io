@@ -122,7 +122,8 @@ function shortReference({authors, journal, coFirstCount, correspondingAuthor, st
   let byline = names.map(shortName).join(', ');
   if (coFirstCount && correspondingAuthor) {
     const first = names.slice(0, coFirstCount).map(shortName).join(', ');
-    byline = `${first} <span class="author-role">(co-first authors)</span>, ${shortName(correspondingAuthor)} <span class="author-role">(corresponding author)</span>`;
+    const others = names.slice(coFirstCount).filter(name => name !== correspondingAuthor).map(shortName).join(', ');
+    byline = `${first}&nbsp;<span class="author-role">(co-first authors)</span>${others ? `, ${others}` : ''}, ${shortName(correspondingAuthor)}&nbsp;<span class="author-role">(corresponding author)</span>`;
   }
   const [standard, compact] = journalAbbreviations[journal] || [journal, journal];
   const note = status === 'in-press' ? ', <span class="publication-status">in press</span>' : '';
